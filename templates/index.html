@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot IA Local</title>
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById("message");
+            const chat = document.getElementById("chat");
+
+            const userMessage = input.value;
+            chat.innerHTML += `<p><strong>Tú:</strong> ${userMessage}</p>`;
+            input.value = "";
+
+            const response = await fetch("/ask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: userMessage })
+            });
+
+            const data = await response.json();
+            chat.innerHTML += `<p><strong>IA:</strong> ${data.response}</p>`;
+        }
+    </script>
+</head>
+<body>
+    <h1>Chatbot con llama</h1>
+    <div id="chat" style="border:1px solid #ccc; padding:10px; height:300px; overflow:auto;"></div>
+    <input type="text" id="message" placeholder="Escribe aquí..." style="width: 300px;">
+    <button onclick="sendMessage()">Enviar</button>
+</body>
+</html>
